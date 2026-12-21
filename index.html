@@ -3,60 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salah Laku Murid</title>
+<title>Salah Laku Murid | Panduan Guru</title>
 <style>
-:root{--navy:#102a43;--blue:#1769aa;--sky:#eaf4ff;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--bg:#f4f7fb;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}
-header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:34px 18px 38px;text-align:center}
-header .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+:root{--navy:#102a43;--blue:#1769aa;--blue2:#0f568f;--sky:#eaf4ff;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--bg:#f4f7fb;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:34px 18px 52px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.9;font-weight:700}
 h1{margin:8px 0 5px;font-size:clamp(27px,5vw,40px);letter-spacing:.5px}
 header p{margin:0;color:#e6f2ff}
-main{width:min(1000px,calc(100% - 28px));margin:-18px auto 40px}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 25px rgba(16,42,67,.08)}
+main{width:min(1050px,calc(100% - 28px));margin:-25px auto 40px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px rgba(16,42,67,.08)}
+.section-heading{margin:0 0 5px;color:var(--navy);font-size:21px}
+.section-sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.category-card{appearance:none;text-align:left;width:100%;border:1px solid var(--line);border-radius:15px;background:#fff;padding:20px;cursor:pointer;color:var(--ink);transition:.18s ease;min-height:155px}
+.category-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 20px #102a4312}
+.category-card[aria-pressed="true"]{border:2px solid var(--blue);background:#f4f9ff;box-shadow:0 0 0 3px #1769aa18}
+.icon-wrap{width:52px;height:52px;border-radius:14px;background:var(--sky);display:grid;place-items:center;color:var(--blue);margin-bottom:14px}
+.icon-wrap svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.category-name{display:block;font-size:16px;font-weight:800;color:var(--navy);margin-bottom:5px}
+.category-meta{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+.details-panel{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
+.back-row{display:flex;align-items:center;gap:9px;margin-bottom:17px}
+.back-btn{border:0;background:var(--sky);color:var(--blue2);font-weight:700;border-radius:9px;padding:9px 12px;cursor:pointer}
+.selected-title{font-size:18px;font-weight:800;color:var(--navy)}
 label{display:block;font-weight:700;margin:0 0 8px;color:var(--navy)}
-select,input{width:100%;padding:13px 14px;border:1px solid #bcccdc;border-radius:10px;font-size:16px;background:white;color:var(--ink);outline:none}
-select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa22}
+select{width:100%;padding:13px 14px;border:1px solid #bcccdc;border-radius:10px;font-size:16px;background:white;color:var(--ink);outline:none}
+select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa22}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
-#results{margin-top:20px}
-.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
-.summary h2{font-size:20px;color:var(--navy);margin:0}
-.count{background:var(--sky);color:#14558a;border-radius:30px;padding:6px 12px;font-size:13px;font-weight:700}
-.search-wrap{margin:16px 0}
-.item{border:1px solid var(--line);border-radius:12px;padding:17px;margin:12px 0;background:#fff}
-.item-top{display:flex;gap:12px;align-items:flex-start}
-.number{flex:0 0 32px;height:32px;border-radius:9px;background:var(--sky);color:var(--blue);font-weight:700;display:grid;place-items:center}
-.item h3{font-size:16px;margin:2px 0 12px;color:var(--navy)}
-.caption{font-size:11px;letter-spacing:1px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
-.definition{margin:0;padding:11px 13px;background:#f7faff;border-left:3px solid var(--blue);border-radius:0 8px 8px 0}
-.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fbfdff}
+.interpretation{margin-top:19px}
+.item{border:1px solid var(--line);border-radius:13px;padding:19px;background:#fff}
+.item-top{display:flex;gap:12px;align-items:flex-start}.number{flex:0 0 32px;height:32px;border-radius:9px;background:var(--sky);color:var(--blue);font-weight:800;display:grid;place-items:center}
+.caption{font-size:11px;letter-spacing:1px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.item h3{font-size:17px;margin:0 0 16px;color:var(--navy)}
+.definition{margin:0;padding:13px 14px;background:#f7faff;border-left:3px solid var(--blue);border-radius:0 8px 8px 0}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fbfdff}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 25px}
-@media(min-width:700px){.panel{padding:28px}.item{padding:19px 20px}.definition{font-size:15px}}
+@media(min-width:700px){.panel{padding:28px}.category-card{padding:22px}}
 </style>
 </head>
 <body>
 <header>
   <div class="eyebrow">PANDUAN GURU</div>
   <h1>SALAH LAKU MURID</h1>
-  <p>Pilih kategori kes untuk melihat perincian kes dan tafsirannya.</p>
+  <p>Pilih ikon kategori kes untuk melihat perincian dan tafsiran.</p>
 </header>
 <main>
   <section class="panel">
-    <label for="kes">1. KES</label>
-    <select id="kes">
-      <option value="">-- Pilih kategori kes --</option>
-      <option value="barang">BARANG LARANGAN</option>
-      <option value="rokok">SALAH LAKU ROKOK</option>
-    </select>
-    <p class="hint">Senarai perincian kes berserta tafsiran akan dipaparkan selepas kategori dipilih.</p>
-    <div style="margin-top:20px">
-      <label for="perincian">2. PERINCIAN KES</label>
-      <select id="perincian" disabled>
-        <option value="">-- Pilih perincian kes --</option>
-      </select>
-      <p class="hint">Senarai ini hanya memaparkan nama perincian kes bagi kategori yang dipilih.</p>
+    <h2 class="section-heading">PILIH KATEGORI KES</h2>
+    <p class="section-sub">Tekan ikon kategori salah laku untuk meneruskan.</p>
+    <div class="category-grid" id="categoryGrid">
+      <button class="category-card" type="button" data-key="barang" aria-pressed="false">
+        <span class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 3h8l1 4H7l1-4Z"/><path d="M7 7h10l2 14H5L7 7Z"/><path d="M10 11v5m4-5v5"/></svg>
+        </span>
+        <span class="category-name">BARANG LARANGAN</span>
+        <span class="category-meta">21 perincian kes</span>
+      </button>
+      <button class="category-card" type="button" data-key="rokok" aria-pressed="false">
+        <span class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 15h15v4H3z"/><path d="M18 15h3v4h-3"/><path d="M7 15V9m0 0c0-2 2-2 2-4m3 10V8m0 0c0-2 2-2 2-4"/></svg>
+        </span>
+        <span class="category-name">SALAH LAKU ROKOK</span>
+        <span class="category-meta">8 perincian kes</span>
+      </button>
     </div>
-    <div id="tafsiran" aria-live="polite" style="margin-top:20px">
-      <div class="empty">Tafsiran akan dipaparkan selepas perincian kes dipilih.</div>
+
+    <div id="detailsPanel" class="details-panel hidden">
+      <div class="back-row">
+        <button type="button" class="back-btn" id="backBtn">← Kembali ke kategori</button>
+        <span class="selected-title" id="selectedTitle"></span>
+      </div>
+      <h2 class="section-heading">SENARAI PERINCIAN KES &amp; TAFSIRAN</h2>
+      <p class="section-sub">Semua perincian dan tafsiran bagi kategori yang dipilih dipaparkan di bawah.</p>
+      <div id="senaraiKes" class="interpretation" aria-live="polite"></div>
     </div>
   </section>
 </main>
@@ -103,51 +125,41 @@ const data = {
     ]
   }
 };
-const selectKes = document.getElementById('kes');
-const selectPerincian = document.getElementById('perincian');
-const tafsiranBox = document.getElementById('tafsiran');
+const categoryCards=[...document.querySelectorAll('.category-card')];
+const detailsPanel=document.getElementById('detailsPanel');
+const selectedTitle=document.getElementById('selectedTitle');
+const senaraiKes=document.getElementById('senaraiKes');
+let selectedKey='';
 
-function resetPerincian(message){
-  selectPerincian.innerHTML='<option value="">-- Pilih perincian kes --</option>';
-  selectPerincian.disabled=true;
-  tafsiranBox.innerHTML=`<div class="empty">${message}</div>`;
-}
+function showCategory(key){
+  selectedKey=key;
+  const group=data[key];
+  categoryCards.forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.key===key)));
+  selectedTitle.textContent=group.title;
 
-selectKes.addEventListener('change',()=>{
-  const key=selectKes.value;
-  resetPerincian(key
-    ? 'Sila pilih perincian kes untuk melihat tafsirannya.'
-    : 'Sila pilih kategori kes di atas terlebih dahulu.');
-  if(!key) return;
-
-  data[key].items.forEach((item,index)=>{
-    const option=document.createElement('option');
-    option.value=String(index);
-    option.textContent=item[0];
-    selectPerincian.appendChild(option);
-  });
-  selectPerincian.disabled=false;
-});
-
-selectPerincian.addEventListener('change',()=>{
-  const key=selectKes.value;
-  const index=selectPerincian.value;
-  if(!key || index===''){
-    tafsiranBox.innerHTML='<div class="empty">Tafsiran akan dipaparkan selepas perincian kes dipilih.</div>';
-    return;
-  }
-  const item=data[key].items[Number(index)];
-  tafsiranBox.innerHTML=`
-    <div class="summary">
-      <h2>3. TAFSIRAN KES</h2>
-      <span class="count">${data[key].title}</span>
-    </div>
+  senaraiKes.innerHTML=group.items.map((item,index)=>`
     <article class="item">
-      <div class="caption">Perincian kes dipilih</div>
-      <h3>${item[0]}</h3>
-      <div class="caption">Tafsiran</div>
-      <p class="definition">${item[1]}</p>
-    </article>`;
+      <div class="item-top">
+        <div class="number">${index+1}</div>
+        <div style="flex:1;min-width:0">
+          <div class="caption">Perincian kes</div>
+          <h3>${item[0]}</h3>
+          <div class="caption">Tafsiran kes</div>
+          <p class="definition">${item[1]}</p>
+        </div>
+      </div>
+    </article>`).join('');
+
+  detailsPanel.classList.remove('hidden');
+  detailsPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+categoryCards.forEach(card=>card.addEventListener('click',()=>showCategory(card.dataset.key)));
+
+document.getElementById('backBtn').addEventListener('click',()=>{
+  selectedKey='';
+  categoryCards.forEach(card=>card.setAttribute('aria-pressed','false'));
+  detailsPanel.classList.add('hidden');
+  senaraiKes.innerHTML='';
 });
 </script>
 </body>
