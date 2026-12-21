@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salah Laku Murid</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--sky:#eaf4ff;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--bg:#f4f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:34px 18px 38px;text-align:center}
+header .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+h1{margin:8px 0 5px;font-size:clamp(27px,5vw,40px);letter-spacing:.5px}
+header p{margin:0;color:#e6f2ff}
+main{width:min(1000px,calc(100% - 28px));margin:-18px auto 40px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 25px rgba(16,42,67,.08)}
+label{display:block;font-weight:700;margin:0 0 8px;color:var(--navy)}
+select,input{width:100%;padding:13px 14px;border:1px solid #bcccdc;border-radius:10px;font-size:16px;background:white;color:var(--ink);outline:none}
+select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa22}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+#results{margin-top:20px}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.summary h2{font-size:20px;color:var(--navy);margin:0}
+.count{background:var(--sky);color:#14558a;border-radius:30px;padding:6px 12px;font-size:13px;font-weight:700}
+.search-wrap{margin:16px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:17px;margin:12px 0;background:#fff}
+.item-top{display:flex;gap:12px;align-items:flex-start}
+.number{flex:0 0 32px;height:32px;border-radius:9px;background:var(--sky);color:var(--blue);font-weight:700;display:grid;place-items:center}
+.item h3{font-size:16px;margin:2px 0 12px;color:var(--navy)}
+.caption{font-size:11px;letter-spacing:1px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.definition{margin:0;padding:11px 13px;background:#f7faff;border-left:3px solid var(--blue);border-radius:0 8px 8px 0}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fbfdff}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 25px}
+@media(min-width:700px){.panel{padding:28px}.item{padding:19px 20px}.definition{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">PANDUAN GURU</div>
+  <h1>SALAH LAKU MURID</h1>
+  <p>Pilih kategori kes untuk melihat perincian kes dan tafsirannya.</p>
+</header>
+<main>
+  <section class="panel">
+    <label for="kes">1. KES</label>
+    <select id="kes">
+      <option value="">-- Pilih kategori kes --</option>
+      <option value="barang">BARANG LARANGAN</option>
+      <option value="rokok">SALAH LAKU ROKOK</option>
+    </select>
+    <p class="hint">Senarai perincian kes berserta tafsiran akan dipaparkan selepas kategori dipilih.</p>
+    <div style="margin-top:20px">
+      <label for="perincian">2. PERINCIAN KES</label>
+      <select id="perincian" disabled>
+        <option value="">-- Pilih perincian kes --</option>
+      </select>
+      <p class="hint">Senarai ini hanya memaparkan nama perincian kes bagi kategori yang dipilih.</p>
+    </div>
+    <div id="tafsiran" aria-live="polite" style="margin-top:20px">
+      <div class="empty">Tafsiran akan dipaparkan selepas perincian kes dipilih.</div>
+    </div>
+  </section>
+</main>
+<footer>Rujukan berdasarkan dokumen senarai salah laku murid yang dibekalkan.</footer>
+<script>
+const data = {
+  barang: {
+    title: "BARANG LARANGAN",
+    items: [
+      ["PEMETIK API","Alat untuk memasang api."],
+      ["PERALATAN YANG BERKAITAN SEKSUAL","Alat yang digunakan sebagai merangsang dengan tubuh badan seperti vibrator dan seumpamanya."],
+      ["MANCIS","Api gores api, korek api, geretan."],
+      ["MINUMAN MEMABUKKAN","Cecair minuman yang menjadikan/menyebabkan mabuk."],
+      ["MINUMAN BERALKOHOL","Cecair minuman yang mengandungi alkohol."],
+      ["SENJATA TAJAM","Senjata yang tajam (parang, kerambit, pisau, dan seumpamanya)."],
+      ["SENJATA BERBAHAYA","Senjata yang boleh mendatangkan bahaya, dalam (terancam oleh) bahaya (kayu besbol, buku lima, kayu hoki dan seumpamanya)."],
+      ["SENJATA API","Alatan yang boleh digunakan sebagai senjata yang ditembak sama ada satu atau berganda projektil yang ditujahkan pada kelajuan tinggi oleh gas yang dihasilkan melalui kecepatan, pembakaran dibataskan dari pendorong."],
+      ["SEBARANG BENTUK ALATAN MEDIA ELEKTRONIK DAN APA JUA JENIS ALAT KOMUNIKASI","Alat atau saluran komunikasi yang berupa atau yang menggunakan alat-alat elektronik moden (seperti radio, televisyen, jam pintar yang berfungsi sebagai alat komunikasi dan seumpamanya)."],
+      ["PERALATAN YANG MENGANCAM KESELAMATAN","Peralatan yang digunakan untuk menakut-nakuti dengan jalan menyatakan hendak melakukan sesuatu yang membahayakan (menyusahkan, merugikan dan sebagainya) seperti alat renjatan elektrik, penyembur pemedih mata, suar dan seumpamanya."],
+      ["BAHAN BACAAN ATAU TONTONAN LUCAH","Bahan bacaan adalah semua bahan sumber maklumat bercetak atau bahan lucah berbentuk visual bergerak yang boleh merangsang nafsu syahwat."],
+      ["BAHAN BACAAN BERUNSUR TAHYUL","Apa sahaja bahan bacaan yang berunsurkan mistik, tilik nasib, sihir atau ilmu hitam."],
+      ["ALATAN YANG MENDORONG KEPADA BUDAYA VANDALISME","Sebarang alatan yang boleh digunakan bagi membuat sebarang perubahan seperti melukis, menanda, merosakkan atau mengotorkan harta benda awam tanpa kebenaran pihak berkuasa."],
+      ["BARANG KEMAS DAN AKSESORI","Barang perhiasan atau sebarang barang tambahan yang dipakai oleh seseorang."],
+      ["PAKAIAN YANG MELAMBANGKAN PERTUBUHAN EKSTRIM","Pakaian yang menyatakan atau mengenalkan sesuatu simbol, isyarat kepada sebarang badan atau persatuan yang ditubuhkan secara melampau dan keterlaluan."],
+      ["PAKAIAN YANG TIDAK MENEPATI PERATURAN","Pakaian yang tidak menepati SPI yang sedang berkuat kuasa."],
+      ["BARANG KOSMETIK","Bahan atau produk yang digunakan untuk meningkatkan penampilan atau wangian badan."],
+      ["HAIWAN PELIHARAAN","Haiwan yang dipelihara sebagai peneman atau menggembirakan pemiliknya."],
+      ["KONDOM","Alat pencegah dan pelindungan kehamilan."],
+      ["PERALATAN PENGINTIP","Apa sahaja alatan dengan maksud membuat rakaman atau intipan dengan niat yang salah atau menyalahi peraturan/undang-undang/akta."],
+      ["DRONE","Sejenis alat yang diterbangkan tanpa pemandu serta dikawal secara kawalan jauh."]
+    ]
+  },
+  rokok: {
+    title: "SALAH LAKU ROKOK",
+    items: [
+      ["MEMILIKI ROKOK","Memiliki rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."],
+      ["MEMBEKAL ROKOK","Membekal rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."],
+      ["MENJUAL ROKOK","Menjual rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."],
+      ["MENGHISAP ROKOK","Menghisap rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."],
+      ["MENYIMPAN ROKOK","Menyimpan rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."],
+      ["MEMBELI ROKOK","Membeli rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."],
+      ["MENGIKLANKAN ROKOK","Mengiklankan rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."],
+      ["MENAWARKAN ROKOK","Menawarkan rokok yang dibalut sama ada daripada kertas atau pelbagai jenis daun."]
+    ]
+  }
+};
+const selectKes = document.getElementById('kes');
+const selectPerincian = document.getElementById('perincian');
+const tafsiranBox = document.getElementById('tafsiran');
+
+function resetPerincian(message){
+  selectPerincian.innerHTML='<option value="">-- Pilih perincian kes --</option>';
+  selectPerincian.disabled=true;
+  tafsiranBox.innerHTML=`<div class="empty">${message}</div>`;
+}
+
+selectKes.addEventListener('change',()=>{
+  const key=selectKes.value;
+  resetPerincian(key
+    ? 'Sila pilih perincian kes untuk melihat tafsirannya.'
+    : 'Sila pilih kategori kes di atas terlebih dahulu.');
+  if(!key) return;
+
+  data[key].items.forEach((item,index)=>{
+    const option=document.createElement('option');
+    option.value=String(index);
+    option.textContent=item[0];
+    selectPerincian.appendChild(option);
+  });
+  selectPerincian.disabled=false;
+});
+
+selectPerincian.addEventListener('change',()=>{
+  const key=selectKes.value;
+  const index=selectPerincian.value;
+  if(!key || index===''){
+    tafsiranBox.innerHTML='<div class="empty">Tafsiran akan dipaparkan selepas perincian kes dipilih.</div>';
+    return;
+  }
+  const item=data[key].items[Number(index)];
+  tafsiranBox.innerHTML=`
+    <div class="summary">
+      <h2>3. TAFSIRAN KES</h2>
+      <span class="count">${data[key].title}</span>
+    </div>
+    <article class="item">
+      <div class="caption">Perincian kes dipilih</div>
+      <h3>${item[0]}</h3>
+      <div class="caption">Tafsiran</div>
+      <p class="definition">${item[1]}</p>
+    </article>`;
+});
+</script>
+</body>
+</html>
